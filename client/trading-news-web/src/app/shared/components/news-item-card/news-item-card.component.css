@@ -1,0 +1,26 @@
+.item {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.muted {
+  color: #666;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0.25rem 0.25rem 0 0;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.5rem;
+  background: #eef;
+}
+
+.spark {
+  display: block;
+  height: 32px;
+  margin-top: 0.25rem;
+}

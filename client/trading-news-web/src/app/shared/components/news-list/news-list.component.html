@@ -1,0 +1,29 @@
+<div class="news-table" role="table" aria-label="News list">
+  <div class="thead" role="rowgroup">
+    <div class="row head" role="row">
+      <div class="cell th title" role="columnheader">Title</div>
+      <div class="cell th source" role="columnheader">Source</div>
+      <div class="cell th published" role="columnheader">Published</div>
+      <div class="cell th symbols" role="columnheader">Symbols</div>
+      <div class="cell th trend" role="columnheader">Trend</div>
+    </div>
+  </div>
+
+  <div class="tbody" role="rowgroup">
+    <div class="row" role="row" *ngFor="let n of items; trackBy: trackById">
+      <div class="cell title" role="cell" [attr.data-label]="'Title'">
+        <a [href]="n.url" target="_blank" rel="noopener noreferrer" class="title-link" [title]="n.title">{{ n.title }}</a>
+      </div>
+      <div class="cell source" role="cell" [attr.data-label]="'Source'">{{ n.source }}</div>
+      <div class="cell published" role="cell" [attr.data-label]="'Published'">{{ n.publishedAt | date:'short' }}</div>
+      <div class="cell symbols" role="cell" [attr.data-label]="'Symbols'">
+        <span class="chip" *ngFor="let s of splitSymbols(n.instrumentSymbols); trackBy: trackBySymbol">{{ s }}</span>
+      </div>
+      <div class="cell trend" role="cell" [attr.data-label]="'Trend'">
+        <img *ngIf="n.enrichedSparklineBase64" [src]="n.enrichedSparklineBase64" alt="sparkline" />
+      </div>
+    </div>
+
+    <div class="empty" *ngIf="!items?.length">No results.</div>
+  </div>
+</div>

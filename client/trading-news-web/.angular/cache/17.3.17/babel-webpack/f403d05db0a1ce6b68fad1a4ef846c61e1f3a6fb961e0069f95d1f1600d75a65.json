@@ -1,0 +1,1 @@
+{"ast":null,"code":"export class AuthInterceptor {\n  intercept(req, next) {\n    const authReq = req.clone({\n      setHeaders: {\n        Authorization: 'Bearer dev'\n      }\n    });\n    return next.handle(authReq);\n  }\n}","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

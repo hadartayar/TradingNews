@@ -1,0 +1,25 @@
+<div class="item">
+  <div>
+    <strong>{{ item?.title }}</strong>
+  </div>
+
+  <div class="small">
+    <a [href]="item?.url" target="_blank">{{ item?.source }}</a>
+    • 
+    <small class="muted">{{ item?.publishedAt | date:'short' }}</small>
+  </div>
+
+  <div>
+    <span 
+      class="badge"
+      *ngFor="let s of (item?.instrumentSymbols || '').split(','); trackBy: trackBySymbol">
+      {{ s }}
+    </span>
+  </div>
+
+  <img 
+    *ngIf="item.sparklineSvg"
+    [src]="item.sparklineSvg ?? 'data:image/png;base64,'"
+    alt="trend" 
+  />    
+</div>

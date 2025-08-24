@@ -1,0 +1,16 @@
+<div class="container">
+  <h1>{{ title }}</h1>
+
+  <div class="row">
+    <section class="half card">
+      <h3>Latest (Public)</h3>
+        <app-news-list [items]="latest$ | async"></app-news-list>
+    </section>
+
+    <section class="half card">
+      <h3>Search / Filter (Authorized)</h3>
+      <app-search-bar (search)="onSearch($event)" (byInstrument)="onByInstrument($event)"></app-search-bar>
+        <app-news-list [items]="all$ | async"></app-news-list>
+    </section>
+  </div>
+</div>

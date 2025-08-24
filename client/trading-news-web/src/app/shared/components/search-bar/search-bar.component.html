@@ -1,0 +1,6 @@
+<div class="search-row">
+  <input class="grow" placeholder="Search text..." [(ngModel)]="query" />
+  <button (click)="emitSearch()">Search</button>
+  <input placeholder="Instrument (e.g., AAPL)" [(ngModel)]="instrument" />
+  <button (click)="emitByInstrument()">By Ticker</button>
+</div>

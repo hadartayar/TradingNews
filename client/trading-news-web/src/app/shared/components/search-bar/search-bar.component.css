@@ -1,0 +1,61 @@
+/* כל הקומפוננטה חצי רוחב מהכרטיס */
+:host{
+  display:block;
+  width:50%;
+  min-width:320px;          /* כדי לא להישבר מוקדם מדי */
+}
+
+/* במסכים צרים – התמלאי רוחב מלא */
+@media (max-width: 900px){
+  :host{ width:100%; min-width:0; }
+}
+
+.search-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  align-items:center;
+}
+
+/* קופסאות חיפוש – מסגרת קבועה, גם בלי hover */
+.search-row input{
+  flex:1 1 220px;
+  min-width:0;
+  padding:.55rem .7rem;
+  border:1.5px solid var(--border, #dcdfe5); /* מסגרת נראית תמיד */
+  border-radius:10px;
+  background:#fff;
+  color:inherit;
+  outline:none;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+/* מצב hover (עדין) */
+.search-row input:hover{
+  border-color:#b8c0cc;
+}
+
+/* מצב focus נגיש וברור */
+.search-row input:focus{
+  border-color:#2f6fec;
+  box-shadow:0 0 0 3px rgba(47,111,236,.15);
+  background:#fff;
+}
+
+/* כפתורים – גם להם מסגרת קבועה */
+.search-row button{
+  padding:.55rem .9rem;
+  border:1.5px solid var(--border, #dcdfe5);
+  border-radius:10px;
+  background:#fff;
+  cursor:pointer;
+  transition: background-color .15s ease, border-color .15s ease, transform .05s ease;
+}
+.search-row button:hover{
+  background:var(--hover, #f6f9ff);
+  border-color:#b8c0cc;
+}
+.search-row button:active{
+  transform:translateY(1px);
+}
+.search-row .grow{ flex:2 1 260px; }

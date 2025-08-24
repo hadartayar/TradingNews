@@ -1,0 +1,1 @@
+{"ast":null,"code":"import { InjectionToken } from '@angular/core';\nexport const API_BASE_URL = new InjectionToken('http://localhost:5244');","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}
